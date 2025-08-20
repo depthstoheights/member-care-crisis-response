@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Member Care Crisis Response - Depths to Heights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 70px;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            min-height: calc(100vh - 70px);
+        }
+
+        .screen {
+            display: none;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .header-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-card h1 {
+            color: #2c3e50;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+
+        .header-card p {
+            color: #7f8c8d;
+            line-height: 1.5;
+        }
+
+        .back-button {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 15px;
+            font-size: 1em;
+        }
+
+        .back-button:hover {
+            background: #c0392b;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .action-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .action-card .icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .action-card h3 {
+            color: #2c3e50;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .action-card p {
+            color: #95a5a6;
+            font-size: 0.85em;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .content-card h2 {
+            color: #2c3e50;
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .content-card h3 {
+            color: #34495e;
+            font-size: 1.2em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .content-card p, .content-card li {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .content-card ul, .content-card ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+            margin: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #3498db;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3498db;
+            border: 2px solid white;
+        }
+
+        .timeline-item h4 {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .resource-link {
+            display: block;
+            padding: 12px;
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+        }
+
+        .resource-link:hover {
+            background: #e8f4f8;
+            border-left-color: #2980b9;
+        }
+
+        .resource-link strong {
+            display: block;
+            margin-bottom: 3px;
+            color: #2c3e50;
+        }
+
+        .resource-link span {
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 5px;
+            flex: 1;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:active {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        .nav-item.active {
+            color: #3498db;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            display: block;
+        }
+
+        .audio-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            z-index: 999;
+        }
+
+        .audio-toggle.playing {
+            background: #3498db;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            max-width: 500px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #95a5a6;
+            background: none;
+            border: none;
+        }
+
+        .checklist {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 10px;
+            margin-top: 3px;
+        }
+
+        .checklist-item label {
+            flex: 1;
+            cursor: pointer;
+            color: #555;
+        }
+
+        .alert-box {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .alert-box.critical {
+            background: #fee;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .alert-box.warning {
+            background: #ffe;
+            border-left: 4px solid #f39c12;
+        }
+
+        .alert-box.info {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+        }
+
+        .button-primary {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 0;
+            width: 100%;
+        }
+
+        .button-primary:hover {
+            background: #2980b9;
+        }
+
+        .phase-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .phase-indicator::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #ecf0f1;
+            z-index: 0;
+        }
+
+        .phase {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phase-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            margin: 0 auto 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .phase.active .phase-dot {
+            background: #3498db;
+        }
+
+        .phase.completed .phase-dot {
+            background: #27ae60;
+        }
+
+        .phase-label {
+            font-size: 0.85em;
+            color: #7f8c8d;
+        }
+
+        .contact-card {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 10px;
+        }
+
+        .contact-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: #555;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .contact-card a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .tab-container {
+            margin: 20px 0;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            padding: 10px 20px;
+            background: #ecf0f1;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            background: #3498db;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .donate-btn {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .donate-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 1em;
+            width: calc(50% - 10px);
+            display: inline-block;
+        }
+
+        .nav-button:hover {
+            background: #229954;
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Toggle -->
+    <div class="audio-toggle" id="audioToggle">
+        <span>🔊</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Screen -->
+        <div class="screen active" id="homeScreen">
+            <div class="header-card">
+                <h1>Member Care Crisis Response</h1>
+                <p>Supporting teams through visa denials and entry restrictions</p>
+            </div>
+
+            <div class="action-grid">
+                <div class="action-card" onclick="showScreen('immediateScreen')">
+                    <div class="icon">🚨</div>
+                    <h3>Immediate Response</h3>
+                    <p>0-72 hours protocol</p>
+                </div>
+                <div class="action-card" onclick="showScreen('teamSupportScreen')">
+                    <div class="icon">👥</div>
+                    <h3>Team Support</h3>
+                    <p>Care strategies</p>
+                </div>
+                <div class="action-card" onclick="showScreen('resourcesScreen')">
+                    <div class="icon">📚</div>
+                    <h3>Resources</h3>
+                    <p>Books & organizations</p>
+                </div>
+                <div class="action-card" onclick="showScreen('checklistScreen')">
+                    <div class="icon">✓</div>
+                    <h3>Checklists</h3>
+                    <p>Action items</p>
+                </div>
+                <div class="action-card" onclick="showScreen('contactsScreen')">
+                    <div class="icon">📞</div>
+                    <h3>Emergency Contacts</h3>
+                    <p>24/7 support</p>
+                </div>
+                <div class="action-card" onclick="showScreen('protocolsScreen')">
+                    <div class="icon">📋</div>
+                    <h3>Protocols</h3>
+                    <p>Step-by-step guides</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Quick Navigation</h2>
+                <button class="nav-button" onclick="showScreen('immediateScreen')">Immediate Actions</button>
+                <button class="nav-button" onclick="showScreen('checklistScreen')">Checklists</button>
+                <button class="nav-button" onclick="showScreen('resourcesScreen')">Resources</button>
+                <button class="nav-button" onclick="showScreen('contactsScreen')">Contacts</button>
+            </div>
+
+            <div class="content-card">
+                <h2>Current Crisis Phase</h2>
+                <div class="phase-indicator">
+                    <div class="phase active" id="phase1">
+                        <div class="phase-dot">1</div>
+                        <div class="phase-label">Immediate<br>(0-72hrs)</div>
+                    </div>
+                    <div class="phase" id="phase2">
+                        <div class="phase-dot">2</div>
+                        <div class="phase-label">Stabilization<br>(3-14 days)</div>
+                    </div>
+                    <div class="phase" id="phase3">
+                        <div class="phase-dot">3</div>
+                        <div class="phase-label">Recovery<br>(2-8 weeks)</div>
+                    </div>
+                    <div class="phase" id="phase4">
+                        <div class="phase-dot">4</div>
+                        <div class="phase-label">Integration<br>(2+ months)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Immediate Response Screen -->
+        <div class="screen" id="immediateScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Immediate Response Protocol</h1>
+                <p>Critical actions for the first 72 hours</p>
+            </div>
+
+            <div class="alert-box critical">
+                <strong>Priority:</strong> Ensure physical safety and emotional stability of affected team member and remaining team.
+            </div>
+
+            <div class="content-card">
+                <h2>Hour 0-6: Crisis Stabilization</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Secure Immediate Needs</h4>
+                        <p>Ensure accommodation, food, communication access, and financial resources for denied team member</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Establish Communication</h4>
+                        <p>Contact sending organization, family, and establish secure communication channel with field team</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Document Incident</h4>
+                        <p>Record exact details of denial, reasons given, officials involved, and any documentation provided</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Hour 6-24: Initial Support</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Psychological First Aid</h4>
+                        <p>Provide emotional support using PFA principles: safety, calm, self-efficacy, connectedness, hope</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Legal Consultation</h4>
+                        <p>Contact immigration lawyer familiar with country requirements to assess options</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Team Notification</h4>
+                        <p>Brief remaining team members with appropriate information, addressing immediate concerns</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Hour 24-72: Structured Response</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>Critical Incident Stress Debriefing</h4>
+                        <p>Conduct formal CISD session with trained facilitator for affected member and team</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Strategic Planning</h4>
+                        <p>Develop short-term plan for denied member and adjustments for remaining team</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>Resource Mobilization</h4>
+                        <p>Activate support networks, arrange counseling, connect with member care specialists</p>
+                    </div>
+                </div>
+            </div>
+
+            <button class="button-primary" onclick="showScreen('contactsScreen')">View Emergency Contacts</button>
+            <button class="button-primary" onclick="showScreen('checklistScreen')">Go to Checklists</button>
+        </div>
+
+        <!-- Team Support Screen -->
+        <div class="screen" id="teamSupportScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Supporting Your Team</h1>
+                <p>Comprehensive guidance for team leaders and member care professionals</p>
+            </div>
+
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="showTab('denied')">Denied Member</button>
+                    <button class="tab-button" onclick="showTab('remaining')">Remaining Team</button>
+                    <button class="tab-button" onclick="showTab('leadership')">Leadership</button>
+                </div>
+
+                <div class="tab-content active" id="deniedTab">
+                    <div class="content-card">
+                        <h2>Supporting the Denied Team Member</h2>
+                        
+                        <h3>Emotional Responses to Expect</h3>
+                        <ul>
+                            <li><strong>Shock and Disbelief:</strong> "This can't be happening"</li>
+                            <li><strong>Anger:</strong> At authorities, organization, God, or self</li>
+                            <li><strong>Shame and Failure:</strong> Feeling they've let everyone down</li>
+                            <li><strong>Grief:</strong> Loss of calling, relationships, purpose</li>
+                            <li><strong>Fear:</strong> About future, finances, identity</li>
+                        </ul>
+
+                        <h3>Practical Support Strategies</h3>
+                        <ul>
+                            <li>Validate emotions without trying to fix or minimize</li>
+                            <li>Avoid statements like "God has a better plan" in acute phase</li>
+                            <li>Focus on immediate practical needs first</li>
+                            <li>Maintain regular contact - daily check-ins for first week</li>
+                            <li>Help process the experience without rushing to meaning-making</li>
+                            <li>Connect with others who've had similar experiences</li>
+                        </ul>
+
+                        <h3>Common Mistakes to Avoid</h3>
+                        <ul>
+                            <li>Rushing to find silver linings or spiritual lessons</li>
+                            <li>Making promises about future visa attempts</li>
+                            <li>Sharing details with others without permission</li>
+                            <li>Assuming they want to attempt re-entry immediately</li>
+                            <li>Neglecting practical needs while focusing on emotional</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="remainingTab">
+                    <div class="content-card">
+                        <h2>Supporting Remaining Team Members</h2>
+
+                        <h3>Common Reactions</h3>
+                        <ul>
+                            <li><strong>Survivor Guilt:</strong> "Why them and not me?"</li>
+                            <li><strong>Increased Anxiety:</strong> Fear about own visa status</li>
+                            <li><strong>Anger:</strong> At situation, authorities, or organization</li>
+                            <li><strong>Overwork:</strong> Trying to compensate for missing member</li>
+                            <li><strong>Withdrawal:</strong> Emotional distancing as protection</li>
+                        </ul>
+
+                        <h3>Team Meeting Protocol</h3>
+                        <ol>
+                            <li>Hold initial meeting within 24 hours of incident</li>
+                            <li>Share facts without speculation</li>
+                            <li>Allow expression of emotions and concerns</li>
+                            <li>Address immediate practical adjustments</li>
+                            <li>Establish communication boundaries and security protocols</li>
+                            <li>Schedule follow-up meetings and individual check-ins</li>
+                        </ol>
+
+                        <h3>Building Team Resilience</h3>
+                        <ul>
+                            <li>Normalize discussing visa anxiety openly</li>
+                            <li>Develop contingency plans together</li>
+                            <li>Create peer support partnerships</li>
+                            <li>Maintain team rituals and connections</li>
+                            <li>Celebrate small victories and progress</li>
+                            <li>Ensure workload is redistributed fairly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="leadershipTab">
+                    <div class="content-card">
+                        <h2>Leadership Responsibilities</h2>
+
+                        <h3>Immediate Actions</h3>
+                        <ol>
+                            <li>Activate crisis response protocol</li>
+                            <li>Ensure clear communication channels</li>
+                            <li>Manage information flow appropriately</li>
+                            <li>Coordinate with sending organizations</li>
+                            <li>Document all decisions and actions</li>
+                        </ol>
+
+                        <h3>Strategic Considerations</h3>
+                        <ul>
+                            <li><strong>Security:</strong> Assess if incident indicates broader risk</li>
+                            <li><strong>Legal:</strong> Engage appropriate legal counsel</li>
+                            <li><strong>Financial:</strong> Address immediate and ongoing costs</li>
+                            <li><strong>Communication:</strong> Manage internal and external messaging</li>
+                            <li><strong>Future Planning:</strong> Evaluate platform and entry strategies</li>
+                        </ul>
+
+                        <h3>Self-Care for Leaders</h3>
+                        <p>Leadership during crisis is exhausting. Remember to:</p>
+                        <ul>
+                            <li>Delegate where possible</li>
+                            <li>Maintain your own support systems</li>
+                            <li>Take breaks even during crisis</li>
+                            <li>Process with a peer or supervisor</li>
+                            <li>Recognize your own limitations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button class="button-primary" onclick="showScreen('resourcesScreen')">View Resources</button>
+        </div>
+
+        <!-- Resources Screen -->
+        <div class="screen" id="resourcesScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Resources Library</h1>
+                <p>Curated materials for visa denial and team support</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Essential Books</h2>
+                <a href="https://www.amazon.com/Doing-Member-Care-Well-Globalization/dp/0878084460" target="_blank" class="resource-link">
+                    <strong>Doing Member Care Well</strong>
+                    <span>Kelly O'Donnell - Comprehensive guide with crisis-specific chapters</span>
+                </a>
+                <a href="https://www.amazon.com/Honourably-Wounded-Stress-Christian-Workers/dp/0825463335" target="_blank" class="resource-link">
+                    <strong>Honourably Wounded</strong>
+                    <span>Marjory Foyle - Stress and trauma in cross-cultural ministry</span>
+                </a>
+                <a href="https://www.amazon.com/Serving-Senders-Today-Neal-Pirolo/dp/1880185911" target="_blank" class="resource-link">
+                    <strong>Serving as Senders Today</strong>
+                    <span>Neal Pirolo - Six areas of support for workers in crisis</span>
+                </a>
+                <a href="https://missionbooks.org/products/worth-keeping-global-perspectives-on-best-practice-in-missionary-retention" target="_blank" class="resource-link">
+                    <strong>Worth Keeping</strong>
+                    <span>Rob Hay - Global perspectives on missionary retention</span>
+                </a>
+            </div>
+
+            <div class="content-card">
+                <h2>Organizations & Websites</h2>
+                <a href="https://www.mmct.org" target="_blank" class="resource-link">
+                    <strong>Mobile Member Care Team</strong>
+                    <span>Crisis response specialists with multilingual resources</span>
+                </a>
+                <a href="https://www.barnabas.org" target="_blank" class="resource-link">
+                    <strong>Barnabas International</strong>
+                    <span>Pastoral care and crisis debriefing for missionaries</span>
+                </a>
+                <a href="https://membercareassociates.org" target="_blank" class="resource-link">
+                    <strong>Member Care Associates</strong>
+                    <span>Global portal with monthly updates and resources</span>
+                </a>
+                <a href="https://www.linkcare.org" target="_blank" class="resource-link">
+                    <strong>Link Care Center</strong>
+                    <span>Intensive programs for crisis recovery</span>
+                </a>
+                <a href="https://www.missionarycare.com" target="_blank" class="resource-link">
+                    <strong>Missionary Care</strong>
+                    <span>Ron & Bonnie Koteskey's free e-books and resources</span>
+                </a>
+                <a href="https://www.heartstreamresources.org" target="_blank" class="resource-link">
+                    <strong>Heartstream Resources</strong>
+                    <span>Whole-person healing approach for missionaries</span>
+                </a>
+                <a href="https://globalmembercare.com" target="_blank" class="resource-link">
+                    <strong>Global Member Care Network</strong>
+                    <span>Connecting 6000+ member care professionals worldwide</span>
+                </a>
+                <a href="https://www.crossculturalworkers.com" target="_blank" class="resource-link">
+                    <strong>Cross-Cultural Workers</strong>
+                    <span>Resources and training for field workers</span>
+                </a>
+            </div>
+
+            <div class="content-card">
+                <h2>Podcasts & Media</h2>
+                <a href="https://globalmembercare.com/resources/podcasts/" target="_blank" class="resource-link">
+                    <strong>Staying the Course in Member Care</strong>
+                    <span>Episodes on crisis response and team resilience</span>
+                </a>
+                <a href="https://www.alifeoverseas.com" target="_blank" class="resource-link">
+                    <strong>A Life Overseas</strong>
+                    <span>Community discussions on visa challenges</span>
+                </a>
+                <a href="https://modernday.org/podcasts/" target="_blank" class="resource-link">
+                    <strong>Modern Day Missionaries</strong>
+                    <span>Practical insights from field practitioners</span>
+                </a>
+            </div>
+
+            <div class="content-card">
+                <h2>Training & Conferences</h2>
+                <a href="https://www.mti.org" target="_blank" class="resource-link">
+                    <strong>Mission Training International</strong>
+                    <span>Pre-field training and debriefing programs</span>
+                </a>
+                <a href="https://www.cit-online.org" target="_blank" class="resource-link">
+                    <strong>Center for Intercultural Training</strong>
+                    <span>Debrief and re-entry training</span>
+                </a>
+                <a href="https://missionexus.org" target="_blank" class="resource-link">
+                    <strong>Missio Nexus</strong>
+                    <span>Annual conferences and training events</span>
+                </a>
+            </div>
+
+            <button class="button-primary" onclick="showScreen('contactsScreen')">View Emergency Contacts</button>
+        </div>
+
+        <!-- Emergency Contacts Screen -->
+        <div class="screen" id="contactsScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Emergency Contacts</h1>
+                <p>24/7 crisis support organizations</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Crisis Response Organizations</h2>
+                
+                <div class="contact-card">
+                    <h4>Mobile Member Care Team (MMCT)</h4>
+                    <p><strong>24/7 Crisis Response</strong></p>
+                    <p>Website: <a href="https://www.mmct.org" target="_blank">www.mmct.org</a></p>
+                    <p>Email: <a href="mailto:info@mmct.org">info@mmct.org</a></p>
+                    <p>Multilingual crisis debriefing available</p>
+                    <p>Specializes in missionary trauma response</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Barnabas International</h4>
+                    <p><strong>Crisis Counseling Services</strong></p>
+                    <p>Website: <a href="https://www.barnabas.org" target="_blank">www.barnabas.org</a></p>
+                    <p>Phone: 1-704-521-8862 (USA)</p>
+                    <p>Email: <a href="mailto:info@barnabas.org">info@barnabas.org</a></p>
+                    <p>Specialized missionary crisis support</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Link Care Center</h4>
+                    <p><strong>Intensive Crisis Recovery</strong></p>
+                    <p>Website: <a href="https://www.linkcare.org" target="_blank">www.linkcare.org</a></p>
+                    <p>Phone: 1-559-855-4637 (USA)</p>
+                    <p>Email: <a href="mailto:info@linkcare.org">info@linkcare.org</a></p>
+                    <p>Residential programs for crisis recovery</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Crisis Consulting International</h4>
+                    <p><strong>Security & Crisis Management</strong></p>
+                    <p>Email: <a href="mailto:info@cricon.org">info@cricon.org</a></p>
+                    <p>Contingency planning and emergency response</p>
+                    <p>Specializes in high-risk situations</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Heartstream Resources</h4>
+                    <p><strong>Trauma & Healing Support</strong></p>
+                    <p>Website: <a href="https://www.heartstreamresources.org" target="_blank">www.heartstreamresources.org</a></p>
+                    <p>Phone: 1-717-859-4777 (USA)</p>
+                    <p>Whole-person healing approach</p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Regional Support Networks</h2>
+                
+                <div class="contact-card">
+                    <h4>Asia Member Care Network</h4>
+                    <p>Regional support for Asia-Pacific teams</p>
+                    <p>Contact through MMCT for connections</p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>Interserve International</h4>
+                    <p>South Asia expertise</p>
+                    <p>Website: <a href="https://www.interserve.org" target="_blank">www.interserve.org</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <h4>OMF International</h4>
+                    <p>East Asia support networks</p>
+                    <p>Website: <a href="https://omf.org" target="_blank">omf.org</a></p>
+                </div>
+            </div>
+
+            <button class="button-primary" onclick="showScreen('protocolsScreen')">View Protocols</button>
+        </div>
+
+        <!-- Protocols Screen -->
+        <div class="screen" id="protocolsScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Crisis Response Protocols</h1>
+                <p>Evidence-based frameworks for member care</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Critical Incident Stress Debriefing (CISD)</h2>
+                <h3>7-Step Process for Missionaries</h3>
+                <ol>
+                    <li><strong>Introduction:</strong> Establish ground rules and confidentiality</li>
+                    <li><strong>Facts:</strong> Each person shares what happened from their perspective</li>
+                    <li><strong>Thoughts:</strong> Discuss thoughts during the incident</li>
+                    <li><strong>Reactions:</strong> Share emotional responses and worst aspects</li>
+                    <li><strong>Symptoms:</strong> Identify stress symptoms experienced</li>
+                    <li><strong>Preparation:</strong> Provide coping strategies and normalize reactions</li>
+                    <li><strong>Re-entry:</strong> Summarize and provide follow-up resources</li>
+                </ol>
+                <p><strong>Timing:</strong> Conduct within 24-72 hours of incident</p>
+                <p><strong>Duration:</strong> 2-3 hours</p>
+                <p><strong>Facilitator:</strong> Trained CISD professional when possible</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Psychological First Aid (PFA)</h2>
+                <h3>Core Actions</h3>
+                <ul>
+                    <li><strong>Contact & Engagement:</strong> Initiate supportive contact</li>
+                    <li><strong>Safety & Comfort:</strong> Ensure immediate physical and emotional safety</li>
+                    <li><strong>Stabilization:</strong> Calm and orient emotionally overwhelmed persons</li>
+                    <li><strong>Information Gathering:</strong> Identify immediate needs and concerns</li>
+                    <li><strong>Practical Assistance:</strong> Offer help addressing immediate needs</li>
+                    <li><strong>Connection:</strong> Help establish contact with support systems</li>
+                    <li><strong>Information:</strong> Provide coping information</li>
+                    <li><strong>Collaborative Services:</strong> Link with available services</li>
+                </ul>
+            </div>
+
+            <div class="content-card">
+                <h2>Four Spheres of Care Model</h2>
+                <ul>
+                    <li><strong>Sender Care:</strong> Support from sending organization and churches</li>
+                    <li><strong>Self & Mutual Care:</strong> Personal responsibility and peer support</li>
+                    <li><strong>Field Team Care:</strong> Local leadership and team structures</li>
+                    <li><strong>Specialist Care:</strong> Professional counseling and crisis intervention</li>
+                </ul>
+                <p>All four spheres should be activated during visa crisis situations.</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Communication Protocol</h2>
+                <h3>Information Management During Crisis</h3>
+                <ol>
+                    <li><strong>Hour 0-6:</strong> Notify essential personnel only</li>
+                    <li><strong>Hour 6-24:</strong> Brief immediate team and family</li>
+                    <li><strong>Day 2-3:</strong> Update broader support network</li>
+                    <li><strong>Week 1:</strong> Provide comprehensive update to stakeholders</li>
+                </ol>
+                
+                <h3>Security Considerations</h3>
+                <ul>
+                    <li>Use secure communication channels</li>
+                    <li>Avoid details that could compromise others</li>
+                    <li>Consider impact on remaining team members</li>
+                    <li>Coordinate messaging with sending organization</li>
+                </ul>
+            </div>
+
+            <button class="button-primary" onclick="showScreen('checklistScreen')">Go to Checklists</button>
+        </div>
+
+        <!-- Checklist Screen -->
+        <div class="screen" id="checklistScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Action Checklists</h1>
+                <p>Comprehensive checklists for each phase of response</p>
+            </div>
+
+            <div class="content-card">
+                <h2>Immediate Response (0-72 hours)</h2>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c1">
+                        <label for="c1">Confirm safety and location of denied member</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c2">
+                        <label for="c2">Secure accommodation for at least 7 days</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c3">
+                        <label for="c3">Ensure access to funds and communication</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c4">
+                        <label for="c4">Contact sending organization leadership</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c5">
+                        <label for="c5">Document denial details and retain all paperwork</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c6">
+                        <label for="c6">Notify immediate family with person's permission</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c7">
+                        <label for="c7">Schedule initial debrief within 72 hours</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c8">
+                        <label for="c8">Brief remaining team appropriately</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c9">
+                        <label for="c9">Assess need for legal consultation</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="c10">
+                        <label for="c10">Activate prayer support networks</label>
+                    </div>
+                </div>
+                <button class="button-primary" onclick="saveChecklist('immediate')">Save Progress</button>
+            </div>
+
+            <div class="content-card">
+                <h2>Week 1-2: Stabilization</h2>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w1">
+                        <label for="w1">Conduct formal CISD session</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w2">
+                        <label for="w2">Arrange professional counseling if needed</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w3">
+                        <label for="w3">Develop 30-day plan for denied member</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w4">
+                        <label for="w4">Address financial implications</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w5">
+                        <label for="w5">Hold team meetings for remaining members</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w6">
+                        <label for="w6">Redistribute responsibilities</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w7">
+                        <label for="w7">Review security protocols</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w8">
+                        <label for="w8">Explore alternative visa options</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w9">
+                        <label for="w9">Connect with others who've had similar experience</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="w10">
+                        <label for="w10">Begin documentation for organizational learning</label>
+                    </div>
+                </div>
+                <button class="button-primary" onclick="saveChecklist('stabilization')">Save Progress</button>
+            </div>
+
+            <div class="content-card">
+                <h2>Month 1-2: Recovery Planning</h2>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m1">
+                        <label for="m1">Evaluate long-term options with denied member</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m2">
+                        <label for="m2">Assess team's ongoing emotional health</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m3">
+                        <label for="m3">Review and adjust platform strategies</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m4">
+                        <label for="m4">Develop re-entry plan if applicable</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m5">
+                        <label for="m5">Address ongoing financial needs</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m6">
+                        <label for="m6">Facilitate career counseling if needed</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m7">
+                        <label for="m7">Continue regular counseling/support</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m8">
+                        <label for="m8">Document lessons learned</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m9">
+                        <label for="m9">Update organizational policies</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="m10">
+                        <label for="m10">Plan celebration of service/closure</label>
+                    </div>
+                </div>
+                <button class="button-primary" onclick="saveChecklist('recovery')">Save Progress</button>
+            </div>
+
+            <div class="alert-box info">
+                <strong>Note:</strong> All checklists are saved locally on your device.
+            </div>
+
+            <button class="button-primary" onclick="exportChecklists()">Export All Checklists</button>
+        </div>
+
+        <!-- Crisis Screen -->
+        <div class="screen" id="crisisScreen">
+            <button class="back-button" onclick="showScreen('homeScreen')">← Back to Home</button>
+            
+            <div class="header-card">
+                <h1>Crisis Support</h1>
+                <p>Immediate help and guidance</p>
+            </div>
+
+            <div class="alert-box critical">
+                <strong>If you are in crisis, please contact your local helpline for immediate support.</strong>
+            </div>
+
+            <div class="content-card">
+                <h2>24/7 Crisis Resources</h2>
+                <div class="contact-card">
+                    <h4>Mobile Member Care Team</h4>
+                    <p>Multilingual crisis response for missionaries</p>
+                    <p>Website: <a href="https://www.mmct.org" target="_blank">www.mmct.org</a></p>
+                </div>
+                <div class="contact-card">
+                    <h4>Barnabas International</h4>
+                    <p>Crisis counseling and debriefing</p>
+                    <p>Website: <a href="https://www.barnabas.org" target="_blank">www.barnabas.org</a></p>
+                </div>
+                <div class="contact-card">
+                    <h4>Link Care Center</h4>
+                    <p>Intensive crisis recovery programs</p>
+                    <p>Website: <a href="https://www.linkcare.org" target="_blank">www.linkcare.org</a></p>
+                </div>
+            </div>
+
+            <div class="content-card">
+                <h2>Emergency Protocol</h2>
+                <ol>
+                    <li>Ensure immediate physical safety</li>
+                    <li>Contact your organization's crisis response team</li>
+                    <li>Document all relevant information</li>
+                    <li>Activate support networks</li>
+                    <li>Schedule professional debriefing within 72 hours</li>
+                </ol>
+            </div>
+
+            <button class="button-primary" onclick="showScreen('contactsScreen')">View All Emergency Contacts</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <div class="nav-item active" onclick="showScreen('homeScreen')">
+            <span class="nav-icon">🏠</span>
+            <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('crisisScreen')">
+            <span class="nav-icon">🆘</span>
+            <span class="nav-label">Crisis</span>
+        </div>
+        <div class="nav-item" onclick="showScreen('resourcesScreen')">
+            <span class="nav-icon">📚</span>
+            <span class="nav-label">Resources</span>
+        </div>
+        <div class="nav-item" onclick="showModal('infoModal')">
+            <span class="nav-icon">ℹ️</span>
+            <span class="nav-label">Info</span>
+        </div>
+        <div class="nav-item" onclick="showModal('aboutModal')">
+            <span class="nav-icon">👤</span>
+            <span class="nav-label">About</span>
+        </div>
+    </div>
+
+    <!-- Info Modal -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('infoModal')">×</button>
+            <h2>How to Use This App</h2>
+            
+            <h3>Purpose</h3>
+            <p>This application provides comprehensive guidance for member care professionals supporting cross-cultural teams through visa denials and entry restrictions.</p>
+            
+            <h3>Main Sections</h3>
+            <ul>
+                <li><strong>Immediate Response:</strong> Hour-by-hour protocol for first 72 hours</li>
+                <li><strong>Team Support:</strong> Guidance for denied members, remaining team, and leadership</li>
+                <li><strong>Resources:</strong> Curated books, organizations, and frameworks</li>
+                <li><strong>Checklists:</strong> Action items for each phase of response</li>
+                <li><strong>Emergency Contacts:</strong> 24/7 crisis support organizations</li>
+                <li><strong>Protocols:</strong> Evidence-based frameworks like CISD and PFA</li>
+            </ul>
+            
+            <h3>Navigation Tips</h3>
+            <ul>
+                <li>Use the home screen cards to access any section</li>
+                <li>Each screen has a red "Back to Home" button at the top</li>
+                <li>Bottom navigation provides quick access to key sections</li>
+                <li>All external links open in new tabs</li>
+            </ul>
+            
+            <h3>Response Phases</h3>
+            <ol>
+                <li><strong>Immediate (0-72 hours):</strong> Crisis stabilization</li>
+                <li><strong>Stabilization (3-14 days):</strong> Emotional and practical support</li>
+                <li><strong>Recovery (2-8 weeks):</strong> Processing and planning</li>
+                <li><strong>Integration (2+ months):</strong> Long-term adjustment</li>
+            </ol>
+            
+            <h3>Install on Phone</h3>
+            <p><strong>iPhone:</strong> Share → Add to Home Screen</p>
+            <p><strong>Android:</strong> Menu → Add to Home Screen</p>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('aboutModal')">×</button>
+            <h2>About This Resource</h2>
+            
+            <h3>Created by Justin</h3>
+            <p>Depths to Heights Ministry</p>
+            
+            <h3>Our Mission</h3>
+            <p>Depths to Heights provides practical, faith-based resources for cross-cultural workers and their support teams. This application addresses the critical need for structured support when team members face visa denials and entry restrictions.</p>
+            
+            <h3>Contact Information</h3>
+            <p><strong>Website:</strong> <a href="https://depthstoheights.org" target="_blank">depthstoheights.org</a></p>
+            <p><strong>Email:</strong> <a href="mailto:depthstoheights@gmail.com">depthstoheights@gmail.com</a></p>
+            
+            <h3>Support Our Work</h3>
+            <p>Your donation helps us continue developing critical resources for cross-cultural workers worldwide.</p>
+            <button class="donate-btn" onclick="window.open('https://www.paypal.com/donate/?hosted_button_id=8GRE7B8C3TP2U', '_blank')">Donate via PayPal</button>
+            
+            <h3>Version</h3>
+            <p>Member Care Crisis Response v1.0</p>
+            <p>© 2025 Depths to Heights</p>
+        </div>
+    </div>
+
+    <script>
+        // Application state
+        let currentScreen = 'homeScreen';
+        let audioPlaying = false;
+        let checklistData = {};
+
+        // Initialize application
+        function initApp() {
+            loadChecklistData();
+            updatePhaseIndicator();
+            
+            // Set current date for phase tracking
+            const startDate = localStorage.getItem('crisisStartDate');
+            if (!startDate) {
+                localStorage.setItem('crisisStartDate', new Date().toISOString());
+            }
+            
+            // Initialize all checkboxes with saved state
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                const savedState = localStorage.getItem(checkbox.id);
+                if (savedState === 'true') {
+                    checkbox.checked = true;
+                }
+                
+                checkbox.addEventListener('change', function() {
+                    localStorage.setItem(this.id, this.checked);
+                    updateProgress();
+                });
+            });
+        }
+
+        // Screen navigation
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            currentScreen = screenId;
+            
+            // Update navigation active state
+            updateNavigation(screenId);
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Update navigation highlighting
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            const navMap = {
+                'homeScreen': 0,
+                'crisisScreen': 1,
+                'resourcesScreen': 2
+            };
+            
+            if (navMap[screenId] !== undefined) {
+                document.querySelectorAll('.nav-item')[navMap[screenId]].classList.add('active');
+            }
+        }
+
+        // Modal functions
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Update button states
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update content visibility
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        // Audio toggle
+        document.getElementById('audioToggle').addEventListener('click', function() {
+            audioPlaying = !audioPlaying;
+            this.classList.toggle('playing');
+        });
+
+        // Phase indicator update
+        function updatePhaseIndicator() {
+            const startDate = localStorage.getItem('crisisStartDate');
+            if (!startDate) return;
+            
+            const start = new Date(startDate);
+            const now = new Date();
+            const daysSince = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+            
+            // Reset all phases
+            document.querySelectorAll('.phase').forEach(phase => {
+                phase.classList.remove('active', 'completed');
+            });
+            
+            // Determine current phase
+            if (daysSince <= 3) {
+                document.getElementById('phase1').classList.add('active');
+            } else if (daysSince <= 14) {
+                document.getElementById('phase1').classList.add('completed');
+                document.getElementById('phase2').classList.add('active');
+            } else if (daysSince <= 56) {
+                document.getElementById('phase1').classList.add('completed');
+                document.getElementById('phase2').classList.add('completed');
+                document.getElementById('phase3').classList.add('active');
+            } else {
+                document.getElementById('phase1').classList.add('completed');
+                document.getElementById('phase2').classList.add('completed');
+                document.getElementById('phase3').classList.add('completed');
+                document.getElementById('phase4').classList.add('active');
+            }
+        }
+
+        // Checklist management
+        function saveChecklist(type) {
+            const checklistItems = document.querySelectorAll(`#${type}Screen input[type="checkbox"]`);
+            const data = {};
+            
+            checklistItems.forEach(item => {
+                data[item.id] = item.checked;
+            });
+            
+            checklistData[type] = data;
+            localStorage.setItem('checklistData', JSON.stringify(checklistData));
+            
+            // Show confirmation
+            showNotification('Checklist saved successfully');
+        }
+
+        function loadChecklistData() {
+            const saved = localStorage.getItem('checklistData');
+            if (saved) {
+                checklistData = JSON.parse(saved);
+            }
+        }
+
+        function updateProgress() {
+            const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('input[type="checkbox"]:checked');
+            const percentage = Math.round((checkedBoxes.length / allCheckboxes.length) * 100);
+            
+            // Update any progress indicators if needed
+            console.log(`Progress: ${percentage}%`);
+        }
+
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 60px;
+                right: 20px;
+                background: #27ae60;
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                z-index: 3000;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Export checklist data
+        function exportChecklists() {
+            const data = {
+                checklists: checklistData,
+                startDate: localStorage.getItem('crisisStartDate'),
+                exportDate: new Date().toISOString()
+            };
+            
+            const dataStr = JSON.stringify(data, null, 2);
+            const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+            
+            const exportFileDefaultName = `crisis-response-${new Date().toISOString().split('T')[0]}.json`;
+            
+            const linkElement = document.createElement('a');
+            linkElement.setAttribute('href', dataUri);
+            linkElement.setAttribute('download', exportFileDefaultName);
+            linkElement.click();
+            
+            showNotification('Checklists exported successfully');
+        }
+
+        // Initialize on load
+        window.addEventListener('load', initApp);
+
+        // Prevent pull-to-refresh on mobile
+        document.addEventListener('touchmove', function(e) {
+            if (e.touches[0].clientY > 0) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
